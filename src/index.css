@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-ink: 24 33 50;
+    --color-tide: 12 91 103;
+    --color-sand: 247 243 235;
+    --color-ember: 217 119 87;
+    --color-panel: 255 255 255;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --color-ink: 235 241 255;
+    --color-tide: 110 210 223;
+    --color-sand: 13 19 31;
+    --color-ember: 251 146 116;
+    --color-panel: 23 31 47;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: rgb(var(--color-sand));
+  }
+}
+
+body {
+  @apply bg-sand text-ink antialiased;
+  margin: 0;
+  font-family: "Avenir Next", Avenir, Inter, sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+#root {
+  min-height: 100vh;
+}
